@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F5E59">
+<title>حصتي - الطالب | مستر طارق داود</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script>var API_URL='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';</script>
@@ -87,12 +88,10 @@ function go(){
   var c=document.getElementById('code').value;
   if(!c){el.textContent='اكتب الكود';return}
   el.textContent='بنجيب بياناتك...';
-  var cb='cb'+Math.random().toString(36).slice(2);
-  window[cb]=function(r){ try{delete window[cb]}catch(e){} show(r) };
-  var sc=document.createElement('script');
-  sc.src=API_URL+'?api=1&callback='+cb+'&code='+encodeURIComponent(c);
-  sc.onerror=function(){el.textContent='حصل خطأ، حاول تاني'};
-  document.head.appendChild(sc);
+  fetch(API_URL+'?api=1&code='+encodeURIComponent(c))
+    .then(function(r){return r.json()})
+    .then(function(d){show(d)})
+    .catch(function(){el.textContent='حصل خطأ، حاول تاني'});
 }
 function pick(p,btn){
   var ts=document.querySelectorAll('.tab');
