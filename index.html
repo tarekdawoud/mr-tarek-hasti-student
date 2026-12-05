@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F5E59">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>var API_URL='https://script.google.com/macros/s/AKfycbzcwrQgsH8r75Dnmsi3MEtPzrcWckiv1Vfk03aE9zsB2LfZAuEfjCImhuX8kSRYlD8dRg/exec';</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#eef2f8;margin:0;color:#1d2a44;-webkit-tap-highlight-color:transparent}
+.top{background:linear-gradient(135deg,#12355b,#1b4d7f);color:#fff;padding:16px 14px;text-align:center}
+.top h1{margin:0;font-size:24px;letter-spacing:1px}
+.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+.wrap{max-width:620px;margin:0 auto;padding:0 10px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 5px #0001}
+h2{margin:0 0 10px;font-size:17px;color:#12355b}
+input{width:100%;padding:13px;font-size:18px;border:1px solid #c3ccda;border-radius:10px;text-align:center;letter-spacing:4px;background:#f8fafd;font-family:inherit}
+button.main{width:100%;margin-top:10px;padding:13px;font-size:18px;background:#d49a1f;color:#fff;border:0;border-radius:10px;font-weight:bold;font-family:inherit}
+.err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
+.who{background:#fff;border-radius:14px;padding:14px;margin:12px 0 0;box-shadow:0 1px 5px #0001}
+.who .nm{font-size:20px;font-weight:bold;color:#12355b}
+.who .mt{font-size:13px;color:#5b6b85;margin-top:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#eaf1fb;color:#12355b;border-radius:20px;padding:5px 10px;font-size:13px;font-weight:bold}
+.chip.gold{background:#fdf3dc;color:#8a5b00}
+nav.tabs{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;background:#12355b;padding:8px 10px;margin-top:10px;box-shadow:0 2px 6px #0002}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:#1e4b7a;color:#dbe7f5;padding:9px 12px;border-radius:20px;font-size:14px;font-family:inherit}
+.tab.on{background:#d49a1f;color:#fff;font-weight:bold}
+.pane{display:none}
+.pane.on{display:block}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 6px;border-bottom:1px solid #eef1f6;text-align:right;font-size:14px}
+th{color:#5b6b85;font-weight:normal;font-size:13px}
+.ok{color:#1b8a3a;font-weight:bold}
+.no{color:#c0392b;font-weight:bold}
+.small{font-size:13px;color:#66768f}
+.empty{text-align:center;color:#66768f;padding:18px 0;font-size:14px}
+a{color:#12355b}
+.exm{border:1px solid #e3e9f2;border-radius:10px;padding:12px;margin-bottom:10px}
+.exm .t{font-weight:bold;font-size:15px;margin-bottom:4px}
+.exm a{display:inline-block;margin-top:8px;background:#12355b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
+.grp{margin-bottom:12px}
+.grp .gt{font-weight:bold;color:#12355b;font-size:14px;margin-bottom:2px}
+.hide{display:none}
+</style></head><body>
+<div class="top"><h1>حصتي</h1><p>مستر طارق داود</p></div>
+<div class="wrap">
+  <div id="login" class="card">
+    <h2>ادخل كود الطالب</h2>
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود">
+    <button class="main" onclick="go()">دخول</button>
+    <div id="err" class="err"></div>
+    <div class="small" style="margin-top:4px">كل طالب بيشوف بياناته هو بس.</div>
+    <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold">تطبيق متابعة أولياء الأمور</a>
+  </div>
+  <div id="app" class="hide">
+    <div class="who">
+      <div class="nm" id="nm"></div>
+      <div class="mt" id="mt"></div>
+      <div class="chips" id="chips"></div>
+      <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold">تطبيق متابعة أولياء الأمور</a>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-p="att">🗓️ الحضور</button>
+      <button class="tab" data-p="abs">🚫 الغياب</button>
+      <button class="tab" data-p="rep">📊 التقرير</button>
+      <button class="tab" data-p="exm">📝 الامتحانات</button>
+      <button class="tab" data-p="hw">📚 الواجبات</button>
+      <button class="tab" data-p="fil">📁 الملفات</button>
+    </nav>
+    <div id="panes">
+      <div class="pane on" id="p-att"></div>
+      <div class="pane" id="p-abs"></div>
+      <div class="pane" id="p-rep"></div>
+      <div class="pane" id="p-exm"></div>
+      <div class="pane" id="p-hw"></div>
+      <div class="pane" id="p-fil"></div>
+    </div>
+    <button class="main" style="background:#5b6b85;margin:14px 0 30px" onclick="location.reload()">خروج</button>
+  </div>
+</div>
+<script>
+var D=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function go(){
+  var el=document.getElementById('err'); el.textContent='';
+  var c=document.getElementById('code').value;
+  if(!c){el.textContent='اكتب الكود';return}
+  el.textContent='بنجيب بياناتك...';
+  var cb='cb'+Math.random().toString(36).slice(2);
+  window[cb]=function(r){ try{delete window[cb]}catch(e){} show(r) };
+  var sc=document.createElement('script');
+  sc.src=API_URL+'?api=1&callback='+cb+'&code='+encodeURIComponent(c);
+  sc.onerror=function(){el.textContent='حصل خطأ، حاول تاني'};
+  document.head.appendChild(sc);
+}
+function pick(p,btn){
+  var ts=document.querySelectorAll('.tab');
+  for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
+  btn.classList.add('on');
+  var ps=document.querySelectorAll('.pane');
+  for(var j=0;j<ps.length;j++) ps[j].classList.remove('on');
+  document.getElementById('p-'+p).classList.add('on');
+  window.scrollTo(0,0);
+}
+function show(d){
+  if(!d||d.error){document.getElementById('err').textContent=(d&&d.error)||'حصل خطأ';return}
+  D=d;
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+  document.getElementById('nm').textContent=d.name;
+  document.getElementById('mt').textContent=(d.grade||'')+(d.group?' • '+d.group:'')+(d.demo?' (بيانات تجريبية)':'');
+  var ch=['<span class="chip gold">حضر '+esc(d.att.present)+' من '+esc(d.att.total)+' حصة</span>'];
+  if(d.att.absent) ch.push('<span class="chip">غياب: '+esc(d.att.absent)+'</span>');
+  if(d.grades.rating) ch.push('<span class="chip">التقدير: '+esc(d.grades.rating)+'</span>');
+  document.getElementById('chips').innerHTML=ch.join('');
+  var p=[], a=[];
+  for(var i=0;i<d.att.sessions.length;i++){
+    var s=d.att.sessions[i];
+    var row='<tr><td>'+esc(s.l)+(s.d?'<div class="small">'+esc(s.d)+'</div>':'')+'</td><td>'+(s.s==='absent'?'<span class="no">غائب</span>':'<span class="ok">حاضر</span>')+'</td></tr>';
+    if(s.s==='absent') a.push(row); else p.push(row);
+  }
+  document.getElementById('p-att').innerHTML='<div class="card"><h2>الحصص اللي حضرتها</h2>'+(p.length?'<table>'+p.join('')+'</table>':'<div class="empty">مفيش حصص متسجلة لسه</div>')+'</div>';
+  document.getElementById('p-abs').innerHTML='<div class="card"><h2>الحصص اللي غبتها</h2>'+(a.length?'<table>'+a.join('')+'</table>':'<div class="empty">مفيش غياب 👏</div>')+'</div>';
+  var g='';
+  for(var j=0;j<d.grades.groups.length;j++){
+    var grp=d.grades.groups[j];
+    g+='<div class="grp"><div class="gt">'+esc(grp.title)+'</div><table>';
+    for(var k=0;k<grp.items.length;k++){
+      var it=grp.items[k];
+      g+='<tr><td>'+esc(it.h)+'</td><td>'+(it.v?'<b>'+esc(it.v)+'</b>':'<span class="small">-</span>')+'</td></tr>';
+    }
+    g+='</table></div>';
+  }
+  if(d.grades.total) g+='<table><tr><td><b>المجموع</b></td><td><b>'+esc(d.grades.total)+'</b></td></tr>'+(d.grades.rating?'<tr><td><b>التقدير</b></td><td><b>'+esc(d.grades.rating)+'</b></td></tr>':'')+'</table>';
+  document.getElementById('p-rep').innerHTML='<div class="card"><h2>تقرير الدرجات</h2>'+(g||'<div class="empty">مفيش درجات متسجلة لسه</div>')+'</div>';
+  var e='';
+  for(var m=0;m<d.exams.length;m++){
+    var x=d.exams[m];
+    e+='<div class="exm"><div class="t">'+esc(x.t||'امتحان')+'</div>'+(x.n?'<div class="small">'+esc(x.n)+'</div>':'')+(x.u?'<a href="'+esc(x.u)+'" target="_blank">افتح الامتحان</a>':'<div class="small">اللينك هيوصلك من المستر</div>')+'</div>';
+  }
+  document.getElementById('p-exm').innerHTML='<div class="card"><h2>الامتحانات المطلوبة منك</h2>'+(e||'<div class="empty">مفيش امتحانات مطلوبة حالياً</div>')+'</div>';
+  var w='';
+  for(var q=0;q<d.hw.length;q++){
+    var h=d.hw[q];
+    w+='<div class="exm"><div class="t">'+esc(h.t)+'</div>'+(h.d?'<div class="small">موعد التسليم: '+esc(h.d)+'</div>':'')+(h.n?'<div class="small">'+esc(h.n)+'</div>':'')+'</div>';
+  }
+  document.getElementById('p-hw').innerHTML='<div class="card"><h2>الواجبات</h2>'+(w||'<div class="empty">مفيش واجبات</div>')+'</div>';
+  var f='', lastF=null;
+  for(var n=0;n<d.files.length;n++){
+    var fl=d.files[n];
+    if(fl.f && fl.f!==lastF){ if(lastF!==null) f+='</div>'; f+='<div class="grp"><div class="gt">'+esc(fl.f)+'</div>'; lastF=fl.f; }
+    f+='<p><a href="'+esc(fl.url)+'" target="_blank">'+esc(fl.name)+'</a></p>';
+  }
+  if(lastF!==null) f+='</div>';
+  document.getElementById('p-fil').innerHTML='<div class="card"><h2>ملفات المجموعة</h2>'+(f||'<div class="empty">مفيش ملفات</div>')+'</div>';
+  var tabs=document.querySelectorAll('.tab');
+  for(var z=0;z<tabs.length;z++) tabs[z].addEventListener('click',function(){pick(this.getAttribute('data-p'),this)});
+}
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>
