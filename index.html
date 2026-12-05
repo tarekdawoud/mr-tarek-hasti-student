@@ -83,12 +83,19 @@ a{color:#12355b}
 <script>
 var D=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function deviceId(){
+  try{
+    var k='hasti_sid',s=localStorage.getItem(k);
+    if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,s);}
+    return s;
+  }catch(e){return 'nosid';}
+}
 function go(){
   var el=document.getElementById('err'); el.textContent='';
   var c=document.getElementById('code').value;
   if(!c){el.textContent='اكتب الكود';return}
   el.textContent='بنجيب بياناتك...';
-  fetch(API_URL+'?api=1&code='+encodeURIComponent(c))
+  fetch(API_URL+'?api=1&code='+encodeURIComponent(c)+'&id='+encodeURIComponent(deviceId()))
     .then(function(r){return r.json()})
     .then(function(d){show(d)})
     .catch(function(){el.textContent='حصل خطأ، حاول تاني'});
