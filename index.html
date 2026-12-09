@@ -35,6 +35,7 @@ th{color:#5b6b85;font-weight:normal;font-size:13px}
 .ok{color:#1b8a3a;font-weight:bold}
 .no{color:#c0392b;font-weight:bold}
 .small{font-size:13px;color:#66768f}
+.cp{margin-inline-start:6px;background:#0d5c33;color:#fff;border:0;border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
 .empty{text-align:center;color:#66768f;padding:18px 0;font-size:14px}
 a{color:#12355b}
 .exm{border:1px solid #e3e9f2;border-radius:10px;padding:12px;margin-bottom:10px}
@@ -100,6 +101,11 @@ function go(){
     .then(function(d){show(d)})
     .catch(function(){el.textContent='حصل خطأ، حاول تاني'});
 }
+function cp(btn,txt){
+  function done(){btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent='نسخ'},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb()})}else{fb()}
+  function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(t)}
+}
 function pick(p,btn){
   var ts=document.querySelectorAll('.tab');
   for(var i=0;i<ts.length;i++) ts[i].classList.remove('on');
@@ -141,6 +147,12 @@ function show(d){
   if(d.grades.total) g+='<table><tr><td><b>المجموع</b></td><td><b>'+esc(d.grades.total)+'</b></td></tr>'+(d.grades.rating?'<tr><td><b>التقدير</b></td><td><b>'+esc(d.grades.rating)+'</b></td></tr>':'')+'</table>';
   document.getElementById('p-rep').innerHTML='<div class="card"><h2>تقرير الدرجات</h2>'+(g||'<div class="empty">مفيش درجات متسجلة لسه</div>')+'</div>';
   var e='';
+  if(d.cm&&d.cm.u){
+    e+='<div class="exm"><div class="t">بيانات دخول كلاس ماركر</div>'+
+       '<div class="small">اليوزر: <b>'+esc(d.cm.u)+'</b> <button class="cp" onclick="cp(this,\''+esc(d.cm.u)+'\')">نسخ</button></div>'+
+       (d.cm.p?'<div class="small">الباسورد: <b>'+esc(d.cm.p)+'</b> <button class="cp" onclick="cp(this,\''+esc(d.cm.p)+'\')">نسخ</button></div>':'')+
+       '<div class="small">ادخل بيهم على موقع كلاس ماركر</div></div>';
+  }
   for(var m=0;m<d.exams.length;m++){
     var x=d.exams[m];
     e+='<div class="exm"><div class="t">'+esc(x.t||'امتحان')+'</div>'+(x.n?'<div class="small">'+esc(x.n)+'</div>':'')+(x.u?'<a href="'+esc(x.u)+'" target="_blank">افتح الامتحان</a>':'<div class="small">اللينك هيوصلك من المستر</div>')+'</div>';
