@@ -148,10 +148,9 @@ function show(d){
   document.getElementById('p-rep').innerHTML='<div class="card"><h2>تقرير الدرجات</h2>'+(g||'<div class="empty">مفيش درجات متسجلة لسه</div>')+'</div>';
   var e='';
   if(d.cm&&d.cm.u){
-    e+='<div class="exm"><div class="t">بيانات دخول كلاس ماركر</div>'+
+    e+='<div class="exm"><div class="t">يوزر كلاس ماركر بتاعك</div>'+
        '<div class="small">اليوزر: <b>'+esc(d.cm.u)+'</b> <button class="cp" onclick="cp(this,\''+esc(d.cm.u)+'\')">نسخ</button></div>'+
-       (d.cm.p?'<div class="small">الباسورد: <b>'+esc(d.cm.p)+'</b> <button class="cp" onclick="cp(this,\''+esc(d.cm.p)+'\')">نسخ</button></div>':'')+
-       '<div class="small">ادخل بيهم على موقع كلاس ماركر</div></div>';
+       '<div class="small">الباسورد بتاع مجموعتك هيوصلك من المستر، وادخل بيه على موقع كلاس ماركر.</div></div>';
   }
   for(var m=0;m<d.exams.length;m++){
     var x=d.exams[m];
