@@ -177,5 +177,6 @@ function show(d){
   for(var z=0;z<tabs.length;z++) tabs[z].addEventListener('click',function(){pick(this.getAttribute('data-p'),this)});
 }
 </script>
+<script>(function(){var m=/[?&#]code=([0-9]{4,12})/.exec(location.search+'&'+location.hash);if(!m)return;var el=document.getElementById('code');if(!el)return;el.value=m[1];setTimeout(function(){try{go()}catch(e){}},150)})();</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>
